@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e9e2">
+  <meta name="description" content="Как открыть прототип брелока AI Club 21, активировать метку Hoco E100 и добавить её в Локатор.">
+  <link rel="canonical" href="https://club21.lattelix.com/key">
+  <link rel="stylesheet" href="/key-guide/key.css">
+  <title>Твой брелок — AI Club 21</title>
+  <script type="module" src="/key-guide/key.mjs"></script>
+</head>
+<body>
+  <header class="masthead shell">
+    <a class="wordmark" href="https://club21.lattelix.com/">AI CLUB<span>21</span></a>
+    <a class="header-link" href="#notes">От автора</a>
+  </header>
+
+  <main>
+    <div class="guide shell">
+      <div class="guide-copy">
+        <section class="intro" aria-labelledby="welcome">
+          <p class="label">Брелок AI Club 21</p>
+          <h1 id="welcome">Привет!</h1>
+          <p class="lede">Здесь могло бы быть поздравление с вступлением в клуб. А пока это инструкция к твоему брелоку.</p>
+          <a class="start" href="#open">К инструкции</a>
+        </section>
+
+        <section class="step" id="open" aria-labelledby="open-title">
+          <p class="label">01 / Корпус</p>
+          <h2 id="open-title">Открути крышку</h2>
+          <p>Переверни брелок и поверни заднюю крышку против часовой стрелки. Когда крышка сойдёт с резьбы, сними её и достань трекер Hoco E100.</p>
+        </section>
+
+        <section class="step" id="battery" aria-labelledby="battery-title">
+          <p class="label">02 / Батарейка</p>
+          <h2 id="battery-title">Активируй метку</h2>
+          <p>Открой батарейный отсек трекера. Для этого прототипа три раза подряд быстро вынь батарейку и вставь обратно той же стороной. После третьего раза оставь её внутри и закрой отсек.</p>
+          <div class="demo">
+            <span class="demo-count" aria-hidden="true">×3</span>
+            <p><strong>Вынуть и вставить</strong><br>Здесь появится GIF с демонстрацией.</p>
+          </div>
+        </section>
+
+        <section class="step" id="pair" aria-labelledby="pair-title">
+          <p class="label">03 / iPhone</p>
+          <h2 id="pair-title">Добавь в «Локатор»</h2>
+          <p>На iPhone открой <strong>«Локатор» (Find My)</strong>, перейди во вкладку <strong>«Вещи» → «+» → «Добавить другую вещь» (Add Other Item)</strong>. Дождись, пока появится метка, нажми «Подключить» и дай ей имя.</p>
+          <p>Положи трекер обратно в брелок и закрути крышку. Теперь, если ключи потеряются, их можно искать через «Локатор».</p>
+          <aside class="battery-note"><strong>CR2032</strong><span>Обычная батарейка-таблетка. Заменяй её примерно раз в год или когда «Локатор» предупредит о низком заряде.</span></aside>
+        </section>
+      </div>
+
+      <aside class="model-column" aria-label="Как устроен брелок">
+        <figure class="specimen" id="model">
+          <div class="stage">
+            <img class="poster" src="/key-guide/closed.png" width="1100" height="1100" alt="Брелок в форме мозга с белым корпусом, чёрной и синей половинами" fetchpriority="high">
+            <canvas hidden aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="model-bar">
+            <span class="model-name"><i aria-hidden="true"></i> <span id="model-state">Вид спереди</span></span>
+            <div class="model-controls" hidden>
+              <button type="button" class="turn" aria-label="Повернуть влево" data-turn="-1">↶</button>
+              <button type="button" class="turn" aria-label="Повернуть вправо" data-turn="1">↷</button>
+              <button type="button" id="model-toggle">Снять крышку</button>
+            </div>
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+
+    <section class="notes" id="notes" aria-labelledby="notes-title">
+      <div class="notes-inner shell">
+        <h2 id="notes-title">От автора</h2>
+        <div class="notes-copy">
+          <p>Это моя первая попытка напечатать этот брелок. Пластика на новые пробы у меня не было, так что у прототипа наверняка найдутся шероховатости. Надеюсь, он тебе всё равно понравится :)</p>
+          <p>Я выбрал Hoco E100, потому что она подошла по цвету. В корпус могут поместиться и метки других марок. Перед заменой проверь размеры: посадочное место примерно 32 мм в диаметре и 8 мм в глубину.</p>
+          <details>
+            <summary>Что с NFC?</summary>
+            <p>Внутри вклеена NFC-метка. В моём прототипе она считывается, когда трекер вынут. Записать или стереть данные можно через NFC Tools. При необходимости наклейку можно извлечь.</p>
+            <p>На практике я редко прошу кого-то сканировать NFC. Если нужно поделиться ссылкой, QR-код кажется мне удобнее.</p>
+          </details>
+          <details>
+            <summary>Что я бы изменил в следующей версии?</summary>
+            <p>Попробовал бы сделать корпус тоньше, подобрать компактную электронику и поставить NFC-капсулу снизу, подальше от трекера. Ещё было бы интересно добиться большего срока работы батарейки. На это понадобятся время, деньги и несколько итераций.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="invitation shell" aria-labelledby="invitation-title">
+      <h2 id="invitation-title">Если бы эта страница была входом в клуб…</h2>
+      <div>
+        <p>Представь: тебе вручают брелок, и он открывает доступ в клуб. У каждого участника свой ключ. Можно представить цифрового двойника брелока в виде NFT или спрятать внутри аппаратный ключ, вроде YubiKey.</p>
+        <p>Пока это идея. А брелок уже у тебя.</p>
+        <a class="start" href="https://club21.lattelix.com/">На сайт клуба</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="wordmark" href="https://club21.lattelix.com/">AI CLUB<span>21</span></a>
+    <a class="header-link" href="https://lattelix.com/">Сделал Lattelix</a>
+  </footer>
+</body>
+</html>

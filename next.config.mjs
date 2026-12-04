@@ -8,7 +8,15 @@ const nextConfig = {
         destination: 'https://lattelix.com/:path*?from=ru',
         permanent: true,
       },
+      {
+        source: '/%D0%B2%D1%85%D0%BE%D0%B4',
+        destination: '/key',
+        permanent: false,
+      },
     ]
+  },
+  async rewrites() {
+    return [{ source: '/key', destination: '/key-guide/index.html' }]
   },
 }
 
