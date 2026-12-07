@@ -7,6 +7,7 @@ import { useState } from 'react'
 
 import { navItems, site } from '@/content/site'
 import { BrandMark } from '@/components/site/brand-mark'
+import { StyleSelect } from '@/components/site/style-select'
 import { ThemeToggle } from '@/components/site/theme-toggle'
 
 export function SiteHeader() {
@@ -38,6 +39,7 @@ export function SiteHeader() {
 
       <div className="header-actions">
         <ThemeToggle />
+        <StyleSelect />
         <button
           aria-expanded={open}
           aria-label="Toggle navigation"

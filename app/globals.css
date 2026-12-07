@@ -117,6 +117,7 @@
 .brand-lockup,
 .desktop-nav,
 .theme-toggle,
+.style-select,
 .mobile-menu-button,
 .mobile-nav {
   backdrop-filter: blur(22px);
@@ -184,6 +185,41 @@
   align-items: center;
   display: flex;
   gap: 0.5rem;
+}
+
+.style-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 46px;
+  padding-inline: 0.6rem;
+  border-radius: var(--radius);
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+}
+
+.style-select__name {
+  min-width: 7.2rem;
+  font-size: 0.8rem;
+}
+
+.style-select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.style-select:has(select:focus-visible) {
+  outline: 2px solid hsl(var(--secondary));
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .style-select__name { display: none; }
 }
 
 .theme-toggle {
@@ -1240,7 +1276,7 @@
   }
 }
 
-@media (min-width: 720px) {
+@media (min-width: 880px) {
   .desktop-nav {
     display: flex;
   }
@@ -1248,7 +1284,9 @@
   .mobile-menu-button {
     display: none;
   }
+}
 
+@media (min-width: 720px) {
   .hero-content {
     grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.52fr);
   }

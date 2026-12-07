@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { RoutePage } from '@/components/site/route-page'
+import { LANDSCAPE_URL } from '@/content/home-styles'
 import { projects, site } from '@/content/site'
 import { createPageMetadata } from '@/lib/seo'
 
@@ -31,6 +32,12 @@ export default function WorksPage() {
             </div>
           </Link>
         ))}
+        <Link className="work-card route-card" href={LANDSCAPE_URL}>
+          <span>Website · Version 1</span>
+          <h2>Living Landscape</h2>
+          <p>The first Lattelix Lab homepage, with an interactive landscape, live GitHub activity and navigation to work, tools and experiments.</p>
+          <strong>Open the original homepage →</strong>
+        </Link>
       </section>
     </RoutePage>
   )

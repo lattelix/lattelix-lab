@@ -1,222 +1,107 @@
 import type { Metadata } from 'next'
+import { cookies } from 'next/headers'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, ExternalLink, Github, Globe2, Mail, Triangle } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Gamepad2, NotebookText, Wrench } from 'lucide-react'
 
-import { LivingScene } from '@/components/site/living-scene'
-import { LiveSignalPanel } from '@/components/site/live-signal-panel'
-import {
-  experience,
-  focusAreas,
-  games,
-  navItems,
-  posts,
-  proofPoints,
-  projects,
-  site,
-  socials,
-} from '@/content/site'
-import { getGitHubSignal } from '@/lib/github'
+import { LandscapeHome } from '@/components/site/landscape-home'
+import { HOME_STYLE_COOKIE, LANDSCAPE_STYLE } from '@/content/home-styles'
+import { projects, site, socials } from '@/content/site'
+import './home.css'
 
 export const metadata: Metadata = {
-  alternates: {
-    canonical: '/',
-  },
-  title: {
-    absolute: site.title,
-  },
+  alternates: { canonical: '/' },
+  title: { absolute: site.title },
 }
 
+const labLinks = [
+  { href: '/tools', label: 'Tools', description: 'QR codes, images, files and developer utilities.', icon: Wrench },
+  { href: '/posts', label: 'Writing', description: 'Notes on interfaces and personal infrastructure.', icon: NotebookText },
+  { href: '/games', label: 'Games', description: 'Play small experiments built for the browser.', icon: Gamepad2 },
+]
+
+const selectedWork = projects.filter(({ slug }) => slug !== 'personal-hub')
+
 export default async function Page() {
-  const githubSignal = await getGitHubSignal()
+  const preference = (await cookies()).get(HOME_STYLE_COOKIE)?.value
+
+  if (preference === LANDSCAPE_STYLE) {
+    return <LandscapeHome />
+  }
 
   return (
-    <main>
-      <section className="home-hero">
-        <LivingScene />
-
-        <div className="hero-content">
-          <div className="hero-copy">
-            <h1>{site.name}</h1>
-            <p>{site.summary}</p>
-            <div className="hero-actions" aria-label="Primary actions">
-              <Link className="primary-action" href="/works">
-                Explore work
-                <ArrowUpRight aria-hidden="true" size={18} />
-              </Link>
-              <Link className="secondary-action" href="/cv">
-                Open CV
-                <ExternalLink aria-hidden="true" size={17} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-map" aria-label="Site sections">
-            {navItems.map((item, index) => {
-              const Icon = item.icon
-
-              return (
-                <Link className="hero-map__item" href={item.href} key={item.href}>
-                  <span>0{index + 1}</span>
-                  <Icon aria-hidden="true" size={22} strokeWidth={1.6} />
-                  <strong>{item.label}</strong>
-                </Link>
-              )
-            })}
-          </div>
+    <main className="lab-home">
+      <section className="lab-hero" aria-labelledby="lab-title">
+        <div className="lab-hero__art">
+          <Image
+            alt=""
+            fill
+            preload
+            sizes="(max-width: 720px) 100vw, (max-width: 1260px) 54vw, 680px"
+            src="/images/lab-glass-ridges.webp"
+          />
         </div>
-
-        <div className="hero-dock" aria-label="Live signals">
-          <div>
-            <Github aria-hidden="true" size={18} />
-            <span>
-              <strong>{githubSignal?.activeRepos ?? 'GitHub'}</strong>{' '}
-              {githubSignal ? 'active own repos' : 'profile'}
-            </span>
-          </div>
-          <div>
-            <Mail aria-hidden="true" size={18} />
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </div>
-          <div>
-            <Globe2 aria-hidden="true" size={18} />
-            <span>
-              <strong>{githubSignal?.latestRepo?.name ?? site.domain}</strong>{' '}
-              {githubSignal ? `latest push / ${githubSignal.latestPush}` : 'production domain'}
-            </span>
+        <div className="lab-hero__copy">
+          <p className="lab-kicker">{site.ownerName} · Software engineer</p>
+          <h1 id="lab-title">I build things<br />for the web.</h1>
+          <p className="lab-hero__lead">
+            Product interfaces, data tools and experiments. Designed and built end to end.
+          </p>
+          <div className="lab-actions">
+            <Link className="lab-button lab-button--primary" href="#selected-work">
+              Explore my work <ArrowDown aria-hidden="true" size={17} />
+            </Link>
+            <Link className="lab-button lab-button--quiet" href="/cv">
+              View résumé <ArrowUpRight aria-hidden="true" size={17} />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="content-band intro-band">
-        <div className="section-heading">
-          <p>Personal operating surface</p>
-          <h2>A public field for work, writing, tools and playable experiments.</h2>
+      <section className="lab-section" id="selected-work" aria-labelledby="work-title">
+        <div className="lab-section__heading">
+          <h2 id="work-title">Selected work</h2>
+          <Link className="lab-text-link" href="/works">All projects <ArrowRight aria-hidden="true" size={17} /></Link>
         </div>
-        <div className="focus-cloud">
-          {focusAreas.map((area) => (
-            <span key={area}>{area}</span>
-          ))}
-        </div>
-      </section>
-
-      <section className="content-band proof-band">
-        <div className="section-heading">
-          <p>Proof layer</p>
-          <h2>Credibility should be concrete: work signals, not empty self-description.</h2>
-        </div>
-        <div className="proof-grid">
-          {proofPoints.map((point) => (
-            <article key={point.title}>
-              <span>{point.signal}</span>
-              <h3>{point.title}</h3>
-              <p>{point.detail}</p>
+        <div className="lab-work-grid">
+          {selectedWork.map((project) => (
+            <article className="lab-case" key={project.slug}>
+              <Link className="lab-case__link" href={project.href}>
+                <span className="lab-case__type">{project.type}</span>
+                <span className="lab-case__arrow"><ArrowUpRight aria-hidden="true" size={21} /></span>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+              </Link>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="content-band work-band">
-        <div className="section-heading">
-          <p>Selected work</p>
-          <h2>Projects with interface depth, practical architecture and a bias for polish.</h2>
-        </div>
-        <div className="work-grid">
-          {projects.map((project) => (
-            <Link className="work-card" href={project.href} key={project.slug}>
-              <span>{project.type}</span>
-              <h3>{project.name}</h3>
-              <p>{project.description}</p>
-              <div>
-                {project.stack.slice(0, 4).map((item) => (
-                  <small key={item}>{item}</small>
-                ))}
-              </div>
+      <section className="lab-section" aria-labelledby="explore-title">
+        <div className="lab-section__heading"><h2 id="explore-title">Around the lab</h2></div>
+        <div className="lab-directory">
+          {labLinks.map(({ href, label, description, icon: Icon }) => (
+            <Link className="lab-directory__link" href={href} key={href}>
+              <Icon aria-hidden="true" size={23} strokeWidth={1.6} />
+              <span><strong>{label}</strong><span>{description}</span></span>
+              <ArrowRight aria-hidden="true" size={18} />
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="content-band split-band">
+      <footer className="lab-contact">
         <div>
-          <div className="section-heading">
-            <p>Experience</p>
-            <h2>Production habits from product, data and systems work.</h2>
-          </div>
-          <div className="timeline">
-            {experience.map((item) => (
-              <article className="timeline-item" key={item.company}>
-                <span>{item.period}</span>
-                <h3>{item.company}</h3>
-                <strong>{item.role}</strong>
-                <p>{item.description}</p>
-              </article>
-            ))}
-          </div>
+          <h2>Get in touch</h2>
+          <a className="lab-text-link" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
-
-        <LiveSignalPanel githubSignal={githubSignal} />
-      </section>
-
-      <section className="content-band media-band">
-        <div className="section-heading">
-          <p>Writing and games</p>
-          <h2>The site stays alive through notes, prototypes and experiments.</h2>
-        </div>
-        <div className="media-columns">
-          <div>
-            {posts.map((post) => (
-              <Link className="list-link" href={`/posts/${post.slug}`} key={post.slug}>
-                <span>{post.readTime}</span>
-                <strong>{post.title}</strong>
-                <p>{post.description}</p>
-              </Link>
-            ))}
-          </div>
-          <div>
-            {games.map((game) => (
-              <Link className="list-link" href={game.href} key={game.slug}>
-                <span>{game.status}</span>
-                <strong>{game.title}</strong>
-                <p>{game.description}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <footer className="site-footer">
-        <div>
-          <h2>Build the next surface.</h2>
-          <p>Open for product interfaces, frontend systems, data-heavy tools and experimental web work.</p>
-        </div>
-        <div className="footer-links">
-          <a href={`mailto:${site.email}`}>
-            <Mail aria-hidden="true" size={18} />
-            Email
-          </a>
-          {socials.map((social) => {
-            const Icon = social.icon
-
-            return (
-              <a href={social.href} key={social.label} rel="noreferrer" target="_blank">
-                <Icon aria-hidden="true" size={18} />
-                {social.label}
-              </a>
-            )
-          })}
-        </div>
-        <div className="footer-build-links" aria-label="Site source and deployment">
-          <span>Site</span>
-          <a href="https://github.com/lattelix/lattelix-lab" rel="noreferrer" target="_blank">
-            <Github aria-hidden="true" size={14} />
-            Source
-          </a>
-          <a href="https://vercel.com/alexs-projects-76662c2b/lattelix-lab" rel="noreferrer" target="_blank">
-            <Triangle aria-hidden="true" size={13} />
-            Vercel
-          </a>
+        <div className="lab-contact__links">
+          {socials.map(({ href, label }) => (
+            <a className="lab-text-link" href={href} key={href}>{label} <ArrowUpRight aria-hidden="true" size={15} /></a>
+          ))}
+          <Link className="lab-text-link" href="/designs">Design Lab <ArrowRight aria-hidden="true" size={15} /></Link>
         </div>
       </footer>
     </main>
-  );
+  )
 }

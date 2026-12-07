@@ -1,5 +1,19 @@
 # Lattelix Lab — карта проекта и состояние
 
+## 7 декабря 2026 — выбор оформления
+
+Рядом с темой появился переключатель главной. Новый вариант называется Glass Ridge и открывается по умолчанию. Living Landscape показывает первую версию сайта. Выбор сохраняется в браузере отдельно от темы. Сервер читает его только для главной. Карточка первой версии в Works открывает архив по `/designs/landscape` без изменения предпочтения.
+
+## 6 декабря 2026 — новая главная
+
+Главная знакомит с автором, даёт прямой путь к работам и резюме, затем показывает два кейса, инструменты, статьи и игры. Кейсы и контакты идут из `content/site.ts`. Прежняя интерактивная главная доступна как Living Landscape по `/designs/landscape` через Design Lab. Исходные дизайн-варианты, включая `/designs/cinematic`, доступны по своим адресам.
+
+Иллюстрация главной создана встроенным ImageGen и сохранена в [WebP](../public/images/lab-glass-ridges.webp). Запрос сохранён для воспроизводимости.
+
+> Stylized concept, square editorial website hero photograph for independent software studio Lattelix Lab. A small sculptural form made of two overlapping asymmetrical triangular mountain ridges (one taller behind on left, one lower crossing in front to right), forged from translucent emerald and pale mint cast glass, polished beveled architectural lines, tangible realistic refraction, hovering a few centimetres above a dark green slate plinth. Close up product photograph, slightly elevated front three-quarter angle. Large sculptural object centered with free dark space around it, deep near-black pine green seamless studio background with muted teal glow. Quiet, precise, striking, organic material with fine grain. Palette black pine, restrained jade, misty mint. No lettering, no typography, no watermark, no frame, no screens, no extra objects. Attractive as 4:3 crop around center.
+
+Локальная сборка Next.js, typecheck и ESLint изменённых страниц проходят. Полный ESLint по-прежнему выявляет две ошибки в `legacy-domain-notice.tsx` и `dev-studio.tsx`. В Chromium проверены шесть ширин от 320 до 1440 px, тёмная тема, переходы к кейсу, инструментам, CV и получение PDF. Работа выполнена поверх `acadffa`, локально. Следующий шаг — принять внешний вид по сравнению до и после.
+
 ## 4 декабря 2026 — инструкция к брелоку AI Club 21
 
 Отдельная страница `/key` объясняет, как открыть прототип брелока, активировать Hoco E100 и добавить метку в «Локатор». На большом экране раскрытие CAD-модели связано с прокруткой, также есть ручное управление. Графика и текст размещены в `public/key-guide/`. Там лежит экспорт GLB v5 в gzip (около 661 КиБ); имена узлов `04_…` и `06_…` определяют крышку и её надпись. Если браузер не поддерживает 3D, он показывает рендер модели.

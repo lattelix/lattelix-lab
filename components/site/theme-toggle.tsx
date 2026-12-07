@@ -31,6 +31,7 @@ export function ThemeToggle() {
         return (
           <button
             aria-label={`${mode.label} theme`}
+            aria-pressed={active}
             className="theme-toggle__button"
             data-active={active}
             key={mode.value}
