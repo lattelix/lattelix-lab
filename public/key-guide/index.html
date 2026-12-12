@@ -32,10 +32,29 @@
           <p>Переверни брелок и поверни заднюю крышку против часовой стрелки. Когда крышка сойдёт с резьбы, сними её и достань трекер Hoco E100.</p>
         </section>
 
-        <section class="step" id="battery" aria-labelledby="battery-title">
-          <p class="label">02 / Батарейка</p>
-          <h2 id="battery-title">Активируй метку</h2>
-          <p>Открой батарейный отсек трекера. Для этого прототипа три раза подряд быстро вынь батарейку и вставь обратно той же стороной. После третьего раза оставь её внутри и закрой отсек.</p>
+        <aside class="model-column" aria-label="Как устроен брелок">
+          <figure class="specimen" id="model">
+            <div class="stage">
+              <img class="poster" src="/key-guide/closed.png" width="1100" height="1100" alt="Брелок в форме мозга с белым корпусом, чёрной и синей половинами" fetchpriority="high">
+              <canvas hidden aria-hidden="true"></canvas>
+            </div>
+            <figcaption class="model-bar">
+              <span class="model-name"><i aria-hidden="true"></i> <span id="model-state">Вид спереди</span></span>
+              <div class="model-controls" hidden>
+                <button type="button" class="turn" aria-label="Повернуть влево" data-turn="-1">↶</button>
+                <button type="button" class="turn" aria-label="Повернуть вправо" data-turn="1">↷</button>
+                <button type="button" id="model-toggle">Снять крышку</button>
+              </div>
+            </figcaption>
+          </figure>
+        </aside>
+
+        <section class="step battery-step" id="battery" aria-labelledby="battery-title">
+          <div class="battery-copy">
+            <p class="label">02 / Батарейка</p>
+            <h2 id="battery-title">Активируй метку</h2>
+            <p>Открой батарейный отсек трекера. Для этого прототипа три раза подряд быстро вынь батарейку и вставь обратно той же стороной. После третьего раза оставь её внутри и закрой отсек.</p>
+          </div>
           <figure class="demo">
             <video controls playsinline preload="none" width="640" height="546"
               poster="/key-guide/battery-demo.jpg" aria-labelledby="battery-demo-caption">
@@ -54,23 +73,6 @@
           <aside class="battery-note"><strong>CR2032</strong><span>Обычная батарейка-таблетка. Заменяй её примерно раз в год или когда «Локатор» предупредит о низком заряде.</span></aside>
         </section>
       </div>
-
-      <aside class="model-column" aria-label="Как устроен брелок">
-        <figure class="specimen" id="model">
-          <div class="stage">
-            <img class="poster" src="/key-guide/closed.png" width="1100" height="1100" alt="Брелок в форме мозга с белым корпусом, чёрной и синей половинами" fetchpriority="high">
-            <canvas hidden aria-hidden="true"></canvas>
-          </div>
-          <figcaption class="model-bar">
-            <span class="model-name"><i aria-hidden="true"></i> <span id="model-state">Вид спереди</span></span>
-            <div class="model-controls" hidden>
-              <button type="button" class="turn" aria-label="Повернуть влево" data-turn="-1">↶</button>
-              <button type="button" class="turn" aria-label="Повернуть вправо" data-turn="1">↷</button>
-              <button type="button" id="model-toggle">Снять крышку</button>
-            </div>
-          </figcaption>
-        </figure>
-      </aside>
     </div>
 
     <section class="notes" id="notes" aria-labelledby="notes-title">
