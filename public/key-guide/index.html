@@ -56,12 +56,16 @@
             <p>Открой батарейный отсек трекера. Для этого прототипа три раза подряд быстро вынь батарейку и вставь обратно той же стороной. После третьего раза оставь её внутри и закрой отсек.</p>
           </div>
           <figure class="demo">
-            <video controls playsinline preload="none" width="640" height="546"
+            <figcaption class="demo-caption">
+              <span class="demo-count" aria-hidden="true">×3</span>
+              <span id="battery-demo-caption">Трижды вынь и вставь батарейку</span>
+              <button type="button" class="demo-toggle" aria-controls="battery-demo" hidden>Запустить</button>
+            </figcaption>
+            <video id="battery-demo" controls loop muted playsinline preload="none" width="640" height="546"
               poster="/key-guide/battery-demo.jpg" aria-labelledby="battery-demo-caption">
               <source src="/key-guide/battery-demo.mp4" type="video/mp4">
               <a href="/key-guide/battery-demo.mp4">Открыть видео о батарейке</a>
             </video>
-            <figcaption id="battery-demo-caption">Как вынуть и вставить батарейку. На видео показан один повтор.</figcaption>
           </figure>
         </section>
 

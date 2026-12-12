@@ -7,6 +7,47 @@ const label = figure.querySelector('#model-state')
 const openingStep = document.querySelector('#open')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 
+function setupBatteryDemo() {
+  const video = document.querySelector('#battery-demo')
+  const button = document.querySelector('.demo-toggle')
+  let visible = false
+  let playPreference = null
+
+  function updateButton() {
+    button.textContent = video.paused ? 'Запустить' : 'Пауза'
+  }
+
+  function syncPlayback() {
+    if (visible && (playPreference ?? !motion.matches)) {
+      video.play().catch(updateButton)
+    } else {
+      video.pause()
+    }
+  }
+
+  video.addEventListener('play', updateButton)
+  video.addEventListener('pause', updateButton)
+  button.addEventListener('click', () => {
+    playPreference = video.paused
+    if (playPreference) {
+      video.play().catch(updateButton)
+    } else {
+      video.pause()
+    }
+  })
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .25
+    syncPlayback()
+  }, { threshold: .25 })
+  motion.addEventListener('change', syncPlayback)
+  observer.observe(video)
+  video.controls = false
+  button.hidden = false
+}
+
+setupBatteryDemo()
+
 const vertexSource = `#version 300 es
 layout(location = 0) in vec3 position;
 layout(location = 1) in vec3 normal;

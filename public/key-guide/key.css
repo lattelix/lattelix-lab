@@ -62,7 +62,10 @@ h2 { font-size: clamp(2.5rem, 4.65vw, 5.25rem); }
 .step > p + p { margin-top: .9rem; }
 .demo { margin-top: 1.35rem; border: 1px solid #7e9aaa; background: #dee6e6; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 546; background: var(--ink); }
-.demo figcaption { padding: .65rem .85rem; color: #314955; font-size: .92rem; }
+.demo-caption { display: flex; align-items: center; flex-wrap: wrap; column-gap: .85rem; row-gap: .35rem; padding: .7rem .85rem; color: var(--ink); font-size: 1rem; font-weight: 650; }
+.demo-count { color: var(--blue); font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 780; line-height: 1; letter-spacing: -.08em; }
+.demo-toggle { margin-inline-start: auto; min-height: 2.75rem; padding-inline: .75rem; border: 1px solid #869892; background: #e9eee9; color: var(--ink); font: inherit; font-size: .85rem; cursor: pointer; }
+.demo-toggle:hover { background: var(--blue); color: white; }
 .battery-note { margin-top: 1.25rem; display: flex; align-items: baseline; gap: .75rem; padding: .9rem; border-inline-start: .2rem solid var(--blue); background: #dce1db; }
 .battery-note strong { font: 700 .9rem var(--mono); }
 .battery-note span { font-size: .92rem; }
