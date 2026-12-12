@@ -60,9 +60,9 @@ h2 { font-size: clamp(2.5rem, 4.65vw, 5.25rem); }
 .step h2 { margin-block: .22em .4em; }
 .step > p:not(.label), .notes p, .invitation p { font-size: clamp(1.025rem, 1.45vw, 1.21rem); max-width: 62ch; }
 .step > p + p { margin-top: .9rem; }
-.demo { margin-top: 1.35rem; padding: 1.1rem; display: flex; gap: 1rem; align-items: center; border: 1px dashed #7e9aaa; background: #dee6e6; }
-.demo-count { color: var(--blue); font-weight: 780; font-size: 2.65rem; line-height: 1; letter-spacing: -.09em; }
-.demo p { color: #314955; font-size: .92rem; }
+.demo { margin-top: 1.35rem; border: 1px solid #7e9aaa; background: #dee6e6; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 546; background: var(--ink); }
+.demo figcaption { padding: .65rem .85rem; color: #314955; font-size: .92rem; }
 .battery-note { margin-top: 1.25rem; display: flex; align-items: baseline; gap: .75rem; padding: .9rem; border-inline-start: .2rem solid var(--blue); background: #dce1db; }
 .battery-note strong { font: 700 .9rem var(--mono); }
 .battery-note span { font-size: .92rem; }
